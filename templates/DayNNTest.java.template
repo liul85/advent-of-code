@@ -1,0 +1,24 @@
+package aoc.days;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import aoc.InputFiles;
+import java.util.OptionalLong;
+import org.junit.jupiter.api.Test;
+
+class %CLASS%Test {
+
+    private final %CLASS% day = new %CLASS%();
+
+    @Test
+    void partOneExample() {
+        String input = InputFiles.read("examples", %DAY_INT%);
+        assertEquals(OptionalLong.empty(), day.partOne(input));
+    }
+
+    @Test
+    void partTwoExample() {
+        String input = InputFiles.read("examples", %DAY_INT%);
+        assertEquals(OptionalLong.empty(), day.partTwo(input));
+    }
+}
