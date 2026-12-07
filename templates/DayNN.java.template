@@ -1,0 +1,22 @@
+package aoc.days;
+
+import aoc.DaySolution;
+import java.util.Optional;
+
+public final class %CLASS% implements DaySolution {
+
+    @Override
+    public int day() {
+        return %DAY_INT%;
+    }
+
+    @Override
+    public Optional<Long> partOne(String input) {
+        return Optional.empty();
+    }
+
+    @Override
+    public Optional<Long> partTwo(String input) {
+        return Optional.empty();
+    }
+}
