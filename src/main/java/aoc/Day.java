@@ -3,20 +3,17 @@ package aoc;
 import java.util.Objects;
 
 /** A validated Advent of Code day number for the configured year. */
-public final class Day implements Comparable<Day> {
+public record Day(int value) implements Comparable<Day> {
 
-    private final int value;
-
-    private Day(int value) {
-        this.value = value;
+    public Day {
+        int last = Config.lastDay();
+        if (value < 1 || value > last) {
+            throw new IllegalArgumentException(
+                    "expecting a day number between 1 and " + last + ", got " + value);
+        }
     }
 
     public static Day of(int day) {
-        int last = Config.lastDay();
-        if (day < 1 || day > last) {
-            throw new IllegalArgumentException(
-                    "expecting a day number between 1 and " + last + ", got " + day);
-        }
         return new Day(day);
     }
 
@@ -57,15 +54,5 @@ public final class Day implements Comparable<Day> {
     @Override
     public int compareTo(Day other) {
         return Integer.compare(value, other.value);
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        return o instanceof Day day && value == day.value;
-    }
-
-    @Override
-    public int hashCode() {
-        return Integer.hashCode(value);
     }
 }
