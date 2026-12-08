@@ -13,8 +13,8 @@ public final class AocCli {
     public static void requireInstalled() {
         try {
             Process process = new ProcessBuilder("aoc", "-V")
-                    .inheritIO()
-                    .redirectErrorStream(true)
+                    .redirectOutput(ProcessBuilder.Redirect.DISCARD)
+                    .redirectError(ProcessBuilder.Redirect.DISCARD)
                     .start();
             int code = process.waitFor();
             if (code != 0) {
