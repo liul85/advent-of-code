@@ -17,7 +17,7 @@ public final class Scaffold {
     private static final Path TEST_TEMPLATE = Path.of("templates", "DayNNTest.java.template");
     private static final Path REGISTRY = Path.of("src", "main", "java", "aoc", "DayRegistry.java");
     private static final Pattern DAYS_BLOCK =
-            Pattern.compile("(?s)(// <days>\\R)(.*?)(\\s*// </days>)");
+            Pattern.compile("(?s)(// <days>\\R)(.*?)([ \\t]*// </days>)");
 
     private Scaffold() {}
 
@@ -57,6 +57,20 @@ public final class Scaffold {
 
     private static void register(Day day) {
         String source = read(REGISTRY);
+        String updated = registerInSource(source, day);
+        if (updated.equals(source)) {
+            System.out.println("Day " + day + " already registered in DayRegistry.");
+            return;
+        }
+        try {
+            Files.writeString(REGISTRY, updated, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        System.out.println("Registered " + day.className() + " in DayRegistry.");
+    }
+
+    static String registerInSource(String source, Day day) {
         Matcher matcher = DAYS_BLOCK.matcher(source);
         if (!matcher.find()) {
             throw new IllegalStateException(
@@ -65,12 +79,11 @@ public final class Scaffold {
         String body = matcher.group(2);
         String line = "        register(days, new aoc.days." + day.className() + "());";
         if (body.contains(line)) {
-            System.out.println("Day " + day + " already registered in DayRegistry.");
-            return;
+            return source;
         }
         String updatedBody;
         if (body.isBlank()) {
-            updatedBody = "\n" + line + "\n";
+            updatedBody = line + "\n";
         } else {
             updatedBody = body;
             if (!updatedBody.endsWith("\n")) {
@@ -79,13 +92,7 @@ public final class Scaffold {
             updatedBody += line + "\n";
         }
         String replacement = matcher.group(1) + updatedBody + matcher.group(3);
-        String updated = matcher.replaceFirst(Matcher.quoteReplacement(replacement));
-        try {
-            Files.writeString(REGISTRY, updated, StandardCharsets.UTF_8);
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
-        System.out.println("Registered " + day.className() + " in DayRegistry.");
+        return matcher.replaceFirst(Matcher.quoteReplacement(replacement));
     }
 
     private static String render(String template, Day day) {
