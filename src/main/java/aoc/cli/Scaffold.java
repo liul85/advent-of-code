@@ -53,14 +53,19 @@ public final class Scaffold {
 
     private static void writeTest(Day day, boolean overwrite) {
         Path target = Path.of("src", "test", "java", "aoc", "days", day.className() + "Test.java");
-        String template = render(read(TEST_TEMPLATE), day);
-        if (!day.hasPartTwo()) {
-            template =
-                    template.replaceAll(
-                            "(?s)\\R\\s*@Test\\R\\s*void partTwoExample\\(\\) \\{.*?\\}\\R", "\n");
-        }
+        String template = renderTest(read(TEST_TEMPLATE), day);
         write(target, template, overwrite);
         System.out.println("Created test file \"" + target + "\"");
+    }
+
+    static String renderTest(String template, Day day) {
+        String rendered = render(template, day);
+        if (!day.hasPartTwo()) {
+            rendered =
+                    rendered.replaceAll(
+                            "(?s)\\R\\s*@Test\\R\\s*void partTwoExample\\(\\) \\{.*?\\}\\R", "\n");
+        }
+        return rendered;
     }
 
     private static void register(Day day) {

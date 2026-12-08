@@ -1,6 +1,7 @@
 package aoc;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -22,8 +23,15 @@ class DayTest {
     }
 
     @Test
+    void parsesValidAndRejectsInvalidDays() {
+        assertEquals(Day.of(5), Day.parse(" 05 "));
+        assertThrows(IllegalArgumentException.class, () -> Day.parse("abc"));
+        assertThrows(IllegalArgumentException.class, () -> Day.parse("0"));
+    }
+
+    @Test
     void lastDayHasNoPartTwo() {
         assertTrue(Day.of(1).hasPartTwo());
-        assertTrue(!Day.of(Config.lastDay()).hasPartTwo());
+        assertFalse(Day.of(Config.lastDay()).hasPartTwo());
     }
 }
