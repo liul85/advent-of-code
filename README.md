@@ -79,6 +79,6 @@ templates/       # scaffold templates
 
 ## Notes
 
-- Answers are `OptionalLong` (`partOne` / `partTwo`).
+- Answers are `Optional<?>` (`partOne` / `partTwo`), so days can return numbers (`Optional.of(42L)`) or strings (`Optional.of("ABCD")`).
 - `DayRegistry` is edited by `scaffold` — keep the `// <days>` markers.
 - Deferred vs the Rust template: `time` / README benchmarks, `--submit`, and readme-stars automation.

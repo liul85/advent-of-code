@@ -1,13 +1,15 @@
 package aoc;
 
-import java.util.OptionalLong;
+import java.util.Optional;
 
 /** One day's puzzle solution. */
 public interface DaySolution {
 
     int day();
 
-    OptionalLong partOne(String input);
+    Optional<?> partOne(String input);
 
-    OptionalLong partTwo(String input);
+    default Optional<?> partTwo(String input) {
+        return Optional.empty();
+    }
 }

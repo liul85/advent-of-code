@@ -1,6 +1,6 @@
 package aoc;
 
-import java.util.OptionalLong;
+import java.util.Optional;
 import java.util.function.Function;
 
 /** Runs a day's parts against real input and prints timings. */
@@ -24,9 +24,9 @@ public final class DayRunner {
         System.out.println();
     }
 
-    private static void runPart(Function<String, OptionalLong> part, String input, int partNumber) {
+    private static void runPart(Function<String, Optional<?>> part, String input, int partNumber) {
         long start = System.nanoTime();
-        OptionalLong result;
+        Optional<?> result;
         try {
             result = part.apply(input);
         } catch (RuntimeException e) {
@@ -36,7 +36,7 @@ public final class DayRunner {
         String label = "Part " + partNumber;
         if (result.isPresent()) {
             System.out.println(
-                    label + ": " + BOLD + result.getAsLong() + RESET + " (" + format(elapsedNs) + ")");
+                    label + ": " + BOLD + result.get() + RESET + " (" + format(elapsedNs) + ")");
         } else {
             System.out.println(label + ": ✖ (" + format(elapsedNs) + ")");
         }

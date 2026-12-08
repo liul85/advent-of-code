@@ -3,7 +3,7 @@ package aoc.days;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import aoc.InputFiles;
-import java.util.OptionalLong;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 class %CLASS%Test {
@@ -13,12 +13,12 @@ class %CLASS%Test {
     @Test
     void partOneExample() {
         String input = InputFiles.read("examples", %DAY_INT%);
-        assertEquals(OptionalLong.empty(), day.partOne(input));
+        assertEquals(Optional.empty(), day.partOne(input));
     }
 
     @Test
     void partTwoExample() {
         String input = InputFiles.read("examples", %DAY_INT%);
-        assertEquals(OptionalLong.empty(), day.partTwo(input));
+        assertEquals(Optional.empty(), day.partTwo(input));
     }
 }
