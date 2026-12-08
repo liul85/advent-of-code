@@ -21,9 +21,9 @@ public final class App {
         try {
             switch (command) {
                 case "scaffold" -> {
-                    Day day = requireDay(rest);
                     boolean download = rest.remove("--download");
                     boolean overwrite = rest.remove("--overwrite");
+                    Day day = requireDay(rest);
                     ensureNoExtra(rest);
                     Scaffold.handle(day, download, overwrite);
                 }
