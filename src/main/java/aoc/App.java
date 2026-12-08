@@ -2,6 +2,7 @@ package aoc;
 
 import aoc.cli.Commands;
 import aoc.cli.Scaffold;
+import java.io.UncheckedIOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -59,7 +60,11 @@ public final class App {
                     System.exit(1);
                 }
             }
-        } catch (RuntimeException e) {
+        } catch (DayRunner.SolutionException e) {
+            System.err.println("Error in Part " + e.partNumber() + ":");
+            e.getCause().printStackTrace(System.err);
+            System.exit(1);
+        } catch (IllegalArgumentException | IllegalStateException | UncheckedIOException e) {
             System.err.println("Error: " + e.getMessage());
             System.exit(1);
         }

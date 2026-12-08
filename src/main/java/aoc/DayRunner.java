@@ -26,7 +26,12 @@ public final class DayRunner {
 
     private static void runPart(Function<String, OptionalLong> part, String input, int partNumber) {
         long start = System.nanoTime();
-        OptionalLong result = part.apply(input);
+        OptionalLong result;
+        try {
+            result = part.apply(input);
+        } catch (RuntimeException e) {
+            throw new SolutionException(partNumber, e);
+        }
         long elapsedNs = System.nanoTime() - start;
         String label = "Part " + partNumber;
         if (result.isPresent()) {
@@ -48,5 +53,20 @@ public final class DayRunner {
             return String.format("%.1fms", nanos / 1_000_000.0);
         }
         return String.format("%.2fs", nanos / 1_000_000_000.0);
+    }
+
+    /** Wraps an exception thrown while executing a puzzle solution. */
+    public static final class SolutionException extends RuntimeException {
+
+        private final int partNumber;
+
+        SolutionException(int partNumber, Throwable cause) {
+            super("Part " + partNumber + " threw an exception", cause);
+            this.partNumber = partNumber;
+        }
+
+        public int partNumber() {
+            return partNumber;
+        }
     }
 }
