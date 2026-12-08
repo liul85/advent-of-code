@@ -1,6 +1,7 @@
 package aoc.cli;
 
 import aoc.AocCli;
+import aoc.Config;
 import aoc.Day;
 import aoc.DayRegistry;
 import aoc.DayRunner;
@@ -8,6 +9,7 @@ import aoc.DaySolution;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.util.List;
+import java.util.Optional;
 
 public final class Commands {
 
@@ -58,22 +60,22 @@ public final class Commands {
                                 () ->
                                         new IllegalStateException(
                                                 "`today` can only be run between Dec 1 and Dec "
-                                                        + aoc.Config.lastDay()
+                                                        + Config.lastDay()
                                                         + " (AoC timezone UTC-5). Use scaffold with a specific day."));
         Scaffold.handle(day, true, false);
         AocCli.read(day);
     }
 
-    private static java.util.Optional<Day> currentAocDay() {
+    private static Optional<Day> currentAocDay() {
         ZonedDateTime now = ZonedDateTime.now(AOC_TZ);
         if (now.getMonthValue() != 12) {
-            return java.util.Optional.empty();
+            return Optional.empty();
         }
         int dayOfMonth = now.getDayOfMonth();
         try {
-            return java.util.Optional.of(Day.of(dayOfMonth));
+            return Optional.of(Day.of(dayOfMonth));
         } catch (IllegalArgumentException e) {
-            return java.util.Optional.empty();
+            return Optional.empty();
         }
     }
 }
