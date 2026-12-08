@@ -42,7 +42,7 @@ public final class Commands {
             DayRunner.run(solution);
         }
         long elapsed = System.nanoTime() - totalStart;
-        System.out.printf("Total wall time: %.2fms%n", elapsed / 1_000_000.0);
+        System.out.println("Total wall time: " + DayRunner.format(elapsed));
     }
 
     public static void download(Day day) {

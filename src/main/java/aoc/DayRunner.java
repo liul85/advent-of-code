@@ -1,5 +1,6 @@
 package aoc;
 
+import java.util.Locale;
 import java.util.Optional;
 import java.util.function.Function;
 
@@ -42,17 +43,17 @@ public final class DayRunner {
         }
     }
 
-    private static String format(long nanos) {
+    public static String format(long nanos) {
         if (nanos < 1_000) {
             return nanos + "ns";
         }
         if (nanos < 1_000_000) {
-            return String.format("%.1fµs", nanos / 1_000.0);
+            return String.format(Locale.ROOT, "%.1fµs", nanos / 1_000.0);
         }
         if (nanos < 1_000_000_000) {
-            return String.format("%.1fms", nanos / 1_000_000.0);
+            return String.format(Locale.ROOT, "%.1fms", nanos / 1_000_000.0);
         }
-        return String.format("%.2fs", nanos / 1_000_000_000.0);
+        return String.format(Locale.ROOT, "%.2fs", nanos / 1_000_000_000.0);
     }
 
     /** Wraps an exception thrown while executing a puzzle solution. */
