@@ -24,10 +24,18 @@ public final class Scaffold {
     public static void handle(Day day, boolean download, boolean overwrite) {
         writeSolution(day, overwrite);
         writeTest(day, overwrite);
-        touch(Path.of("data", "inputs", day.padded() + ".txt"));
-        System.out.println("Created empty input file \"data/inputs/" + day.padded() + ".txt\"");
-        touch(Path.of("data", "examples", day.padded() + ".txt"));
-        System.out.println("Created empty example file \"data/examples/" + day.padded() + ".txt\"");
+        Path inputFile = Path.of("data", "inputs", day.padded() + ".txt");
+        if (touch(inputFile)) {
+            System.out.println("Created empty input file \"" + inputFile + "\"");
+        } else {
+            System.out.println("Kept existing input file \"" + inputFile + "\"");
+        }
+        Path exampleFile = Path.of("data", "examples", day.padded() + ".txt");
+        if (touch(exampleFile)) {
+            System.out.println("Created empty example file \"" + exampleFile + "\"");
+        } else {
+            System.out.println("Kept existing example file \"" + exampleFile + "\"");
+        }
         register(day);
         System.out.println("---");
         System.out.println(
@@ -123,12 +131,14 @@ public final class Scaffold {
         }
     }
 
-    private static void touch(Path path) {
+    private static boolean touch(Path path) {
         try {
             Files.createDirectories(path.getParent());
             if (!Files.exists(path)) {
                 Files.writeString(path, "", StandardCharsets.UTF_8);
+                return true;
             }
+            return false;
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
