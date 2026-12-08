@@ -63,10 +63,10 @@ fun aocExec(taskName: String, command: String) =
                 if (dayProp.isPresent) {
                     add(dayProp.get())
                 }
-                if (downloadFlag.isPresent) {
+                if (downloadFlag.map { !it.equals("false", ignoreCase = true) }.getOrElse(false)) {
                     add("--download")
                 }
-                if (overwriteFlag.isPresent) {
+                if (overwriteFlag.map { !it.equals("false", ignoreCase = true) }.getOrElse(false)) {
                     add("--overwrite")
                 }
             }
