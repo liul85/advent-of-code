@@ -1,9 +1,9 @@
 package aoc;
 
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.TreeMap;
 
 /**
  * Explicit registry of scaffolded day solutions.
@@ -24,7 +24,7 @@ public final class DayRegistry {
     }
 
     private static Map<Integer, DaySolution> byDay() {
-        Map<Integer, DaySolution> days = new LinkedHashMap<>();
+        Map<Integer, DaySolution> days = new TreeMap<>();
         // <days>
         // </days>
         return days;
